@@ -255,11 +255,30 @@ export class LocalStorageRepository implements ContentRepository {
                 defaultSeo: {
                   ...defaults.seo.defaultSeo,
                   ...(parsed.seo.defaultSeo || {}),
+                  ogImage:
+                    parsed.seo.defaultSeo?.ogImage || defaults.seo.defaultSeo.ogImage,
+                  keywords:
+                    parsed.seo.defaultSeo?.keywords?.length
+                      ? parsed.seo.defaultSeo.keywords
+                      : defaults.seo.defaultSeo.keywords,
                 },
-                pages: {
-                  ...defaults.seo.pages,
-                  ...(parsed.seo.pages || {}),
-                },
+                pages: Object.fromEntries(
+                  Object.entries(defaults.seo.pages).map(([slug, defSeo]) => {
+                    const existingSeo = parsed.seo?.pages?.[slug as PageSlug];
+                    return [
+                      slug,
+                      {
+                        ...defSeo,
+                        ...(existingSeo || {}),
+                        ogImage: existingSeo?.ogImage || defSeo.ogImage,
+                        keywords:
+                          existingSeo?.keywords?.length
+                            ? existingSeo.keywords
+                            : defSeo.keywords,
+                      },
+                    ];
+                  })
+                ) as SiteSEOConfig['pages'],
               }
             : defaults.seo,
         settings:

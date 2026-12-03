@@ -28,9 +28,60 @@ export const Games: React.FC = () => {
 
   if (!store || !page) return null;
 
+  const gamesJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'CandyGame Android Games Catalog',
+        url: 'https://candygame.bond/games.html',
+        description:
+          store.seo.pages.games?.description ||
+          'Browse official Android games crafted by CandyGame.',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://candygame.bond/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Games',
+            item: 'https://candygame.bond/games.html',
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        itemListElement: filteredGames.map((g, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'MobileApplication',
+            name: g.name,
+            applicationCategory: 'GameApplication',
+            operatingSystem: g.platform.join(', ') || 'Android',
+            url: `https://candygame.bond/${g.slug}.html`,
+            description: g.shortDescription,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+            },
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
-      <SEOHead seo={store.seo.pages.games || page.seo} />
+      <SEOHead seo={store.seo.pages.games || page.seo} jsonLd={gamesJsonLd} />
 
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 pt-14 pb-20 space-y-10">
         <div className="space-y-4 max-w-3xl">

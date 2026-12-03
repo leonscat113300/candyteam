@@ -56,6 +56,10 @@ export const AdminLayout: React.FC = () => {
 
   useEffect(() => {
     let active = true;
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) {
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+    }
 
     fetch(apiUrl('/api/health'))
       .then(async (res) => {

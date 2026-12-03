@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /admin-*.html
 
 Sitemap: https://candygame.bond/sitemap.xml

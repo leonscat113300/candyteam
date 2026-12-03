@@ -44,6 +44,8 @@ export const GameIcon: React.FC<GameIconProps> = ({
         <img
           src={game.icon}
           alt={game.name}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain drop-shadow-[0_8px_20px_rgba(118,82,214,0.35)]"
         />

@@ -16,9 +16,38 @@ export const AboutUs: React.FC = () => {
   const visionSection = page.sections.vision;
   const valuesSection = page.sections.values;
 
+  const aboutJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        name: 'About CandyGame',
+        url: 'https://candygame.bond/about.html',
+        description: store.seo.pages.about?.description || studio.shortBio,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://candygame.bond/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'About Us',
+            item: 'https://candygame.bond/about.html',
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
-      <SEOHead seo={store.seo.pages.about || page.seo} />
+      <SEOHead seo={store.seo.pages.about || page.seo} jsonLd={aboutJsonLd} />
 
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 pt-14 pb-20 space-y-14">
         <div className="max-w-3xl space-y-5">
@@ -51,6 +80,8 @@ export const AboutUs: React.FC = () => {
                 <img
                   src={storySection.image}
                   alt={storySection.heading || 'Our Studio Story'}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                 />
@@ -72,6 +103,8 @@ export const AboutUs: React.FC = () => {
                 <img
                   src={missionSection.image}
                   alt="Mission"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                 />
@@ -93,6 +126,8 @@ export const AboutUs: React.FC = () => {
                 <img
                   src={visionSection.image}
                   alt="Vision"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                 />
@@ -131,6 +166,8 @@ export const AboutUs: React.FC = () => {
                       <img
                         src={val.image}
                         alt={val.title}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                       />

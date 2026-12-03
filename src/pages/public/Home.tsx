@@ -21,9 +21,53 @@ export const Home: React.FC = () => {
   const pillarsSection = page.sections.craftPillars;
   const ctaSection = page.sections.studioCta;
 
+  const homeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://candygame.bond/#organization',
+        name: store.studio.studioName || 'CandyGame',
+        url: 'https://candygame.bond/',
+        logo: 'https://candygame.bond/assets/aistudio/Candy_Team_Game_Studio_Logo_c7b30204.webp',
+        email: store.contact.email || 'support@candygame.bond',
+        description: store.studio.shortBio,
+        sameAs: store.contact.socialLinks.map((s) => s.url).filter(Boolean),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://candygame.bond/#website',
+        name: store.studio.studioName || 'CandyGame',
+        url: 'https://candygame.bond/',
+        publisher: { '@id': 'https://candygame.bond/#organization' },
+      },
+      {
+        '@type': 'ItemList',
+        name: 'CandyGame Featured Android Games',
+        itemListElement: displayGames.map((g, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'MobileApplication',
+            name: g.name,
+            applicationCategory: 'GameApplication',
+            operatingSystem: g.platform.join(', ') || 'Android',
+            url: `https://candygame.bond/${g.slug}.html`,
+            description: g.shortDescription,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+            },
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
-      <SEOHead seo={store.seo.pages.home || page.seo} />
+      <SEOHead seo={store.seo.pages.home || page.seo} jsonLd={homeJsonLd} />
 
       {/* Hero Section */}
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 pt-14 pb-16 lg:pt-20 lg:pb-24">
@@ -74,6 +118,11 @@ export const Home: React.FC = () => {
                   './src/assets/images/hero_mobile_studio_1795718243643.jpg'
                 }
                 alt="CandyGame mobile game development studio desk with puzzle and coloring prototypes"
+                width={1200}
+                height={900}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
                 onError={(e) => {
@@ -148,6 +197,8 @@ export const Home: React.FC = () => {
                     <img
                       src={item.image}
                       alt={item.title}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                     />

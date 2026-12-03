@@ -91,9 +91,40 @@ export const Contact: React.FC = () => {
     }
   };
 
+  const contactJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        name: 'Contact CandyGame',
+        url: 'https://candygame.bond/contact.html',
+        description:
+          store.seo.pages.contact?.description ||
+          'Contact CandyGame at support@candygame.bond.',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://candygame.bond/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Contact',
+            item: 'https://candygame.bond/contact.html',
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
-      <SEOHead seo={store.seo.pages.contact || page.seo} />
+      <SEOHead seo={store.seo.pages.contact || page.seo} jsonLd={contactJsonLd} />
 
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 pt-14 pb-20 space-y-12">
         <div className="max-w-3xl space-y-4">

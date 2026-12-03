@@ -70,11 +70,18 @@ The puzzles are waiting. The answers may surprise you. Are you ready to put your
     featured: true,
     displayOrder: 1,
     seo: {
-      title: 'Brain Challenge — Android Game | CandyGame',
+      title: 'Brain Challenge — Offline Logic & Puzzle Game | CandyGame',
       description:
-        'Challenge your mind with creative puzzles, tricky brain teasers, and unexpected challenges in Brain Challenge by CandyGame.',
-      canonicalUrl: '/games/brain-challenge',
-      ogImage: '',
+        'Challenge your mind with Brain Challenge by CandyGame. Solve creative puzzles, tricky riddles, and clever brain teasers on Android—playable offline anytime.',
+      canonicalUrl: '/brain-challenge.html',
+      ogImage: STUDIO_ASSETS.brainChallengeIcon.url,
+      keywords: [
+        'Brain Challenge',
+        'Brain Teaser Game',
+        'Offline Puzzle Game Android',
+        'Logic Riddles',
+        'CandyGame',
+      ],
     },
   },
   {
@@ -119,11 +126,18 @@ Enjoy a relaxing, easy-to-play coloring experience where creativity has no limit
     featured: true,
     displayOrder: 2,
     seo: {
-      title: 'Color World — Android Game | CandyGame',
+      title: 'Color World — Creative Kids Coloring Game | CandyGame',
       description:
-        'Explore a colorful world of creativity! Color adorable pictures, paint cute characters, and enjoy a fun and relaxing coloring adventure designed for kids.',
-      canonicalUrl: '/games/color-world',
-      ogImage: '',
+        'Explore Color World by CandyGame! Paint adorable characters, fill charming drawings with bright colors, and enjoy relaxing kids coloring fun on Android.',
+      canonicalUrl: '/color-world.html',
+      ogImage: STUDIO_ASSETS.colorWorldIcon.url,
+      keywords: [
+        'Color World',
+        'Kids Coloring Game Android',
+        'Creative Painting App',
+        'Casual Coloring Game',
+        'CandyGame',
+      ],
     },
   },
 ];

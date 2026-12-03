@@ -132,12 +132,65 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
   const galleryHeading =
     pageContent?.sections.gallery?.heading || 'Media & Screenshots';
 
+  const gameJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['MobileApplication', 'VideoGame'],
+        name: game.name,
+        applicationCategory: 'GameApplication',
+        operatingSystem: game.platform.join(', ') || 'Android',
+        description: game.seo?.description || game.shortDescription,
+        url: `https://candygame.bond/${game.slug}.html`,
+        author: {
+          '@type': 'Organization',
+          name: store.studio.studioName || 'CandyGame',
+          url: 'https://candygame.bond/',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: store.studio.studioName || 'CandyGame',
+          url: 'https://candygame.bond/',
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://candygame.bond/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Games',
+            item: 'https://candygame.bond/games.html',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: game.name,
+            item: `https://candygame.bond/${game.slug}.html`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
       <SEOHead
         seo={game.seo}
         fallbackTitle={`${game.name} — ${store.studio.studioName}`}
         fallbackDescription={game.shortDescription}
+        jsonLd={gameJsonLd}
       />
 
       <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 pt-10 pb-20 space-y-12">
