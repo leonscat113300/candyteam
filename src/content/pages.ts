@@ -211,6 +211,38 @@ export const INITIAL_PAGES: Record<PageSlug, PageContent> = {
           },
         ],
       },
+      team: {
+        id: 'about-team',
+        heading: 'Meet the CandyGame Team',
+        subheading: 'Our Team',
+        body: 'The creators behind Brain Challenge and Color World—combining game design direction, Android engineering, and expressive visual craft.',
+        items: [
+          {
+            id: 'team-1',
+            title: 'Hossein Khan',
+            label: 'Management & Game Design',
+            description:
+              'Directs studio strategy, project management, and core game design at CandyGame—crafting inventive puzzle mechanics, balanced level progression, and cohesive player journeys across every release.',
+            image: STUDIO_ASSETS.teamHosseinKhan.url,
+          },
+          {
+            id: 'team-2',
+            title: 'Amirhossein Karimi',
+            label: 'Development',
+            description:
+              'Leads Android development, gameplay architecture, and performance engineering—turning creative mechanics into responsive, lightweight, and dependable mobile experiences.',
+            image: STUDIO_ASSETS.teamAmirhosseinKarimi.url,
+          },
+          {
+            id: 'team-3',
+            title: 'Amirreza Afkar',
+            label: 'Art & Graphics',
+            description:
+              'Shapes CandyGame’s visual identity, character illustrations, vibrant color palettes, and interface graphics—bringing clarity, warmth, and playful atmosphere to every screen.',
+            image: STUDIO_ASSETS.teamAmirrezaAfkar.url,
+          },
+        ],
+      },
     },
     seo: INITIAL_SEO_CONFIG.pages.about,
   },

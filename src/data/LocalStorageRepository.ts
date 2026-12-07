@@ -166,6 +166,9 @@ export class LocalStorageRepository implements ContentRepository {
                   vision:
                     parsed.pages.about?.sections?.vision ||
                     defaults.pages.about.sections.vision,
+                  team:
+                    parsed.pages.about?.sections?.team ||
+                    defaults.pages.about.sections.team,
                 },
               },
             }

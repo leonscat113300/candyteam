@@ -115,4 +115,28 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     kind: 'illustration',
     fallbackKey: 'generic-game',
   },
+  teamHosseinKhan: {
+    id: 'team-hossein-khan',
+    label: 'Hossein Khan — Management & Game Design',
+    expectedFilename: '1_7e654790.jpg',
+    url: './assets/aistudio/1_7e654790.jpg',
+    kind: 'illustration',
+    fallbackKey: 'generic-game',
+  },
+  teamAmirhosseinKarimi: {
+    id: 'team-amirhossein-karimi',
+    label: 'Amirhossein Karimi — Development',
+    expectedFilename: '2_7bbb7d9e.webp',
+    url: './assets/aistudio/2_7bbb7d9e.webp',
+    kind: 'illustration',
+    fallbackKey: 'generic-game',
+  },
+  teamAmirrezaAfkar: {
+    id: 'team-amirreza-afkar',
+    label: 'Amirreza Afkar — Art & Graphics',
+    expectedFilename: '3_7300c7f1.webp',
+    url: './assets/aistudio/3_7300c7f1.webp',
+    kind: 'illustration',
+    fallbackKey: 'generic-game',
+  },
 };

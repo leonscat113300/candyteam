@@ -194,6 +194,23 @@ export const ContentEditor: React.FC<ContentEditorProps> = ({
                         });
                       }}
                     />
+                    {typeof item.label === 'string' ? (
+                      <FormInput
+                        label={`Item ${idx + 1} Role / Label`}
+                        value={item.label}
+                        onChange={(e) => {
+                          const updatedItems = [...(sec.items || [])];
+                          updatedItems[idx] = { ...item, label: e.target.value };
+                          onChange({
+                            ...page,
+                            sections: {
+                              ...page.sections,
+                              [key]: { ...sec, items: updatedItems },
+                            },
+                          });
+                        }}
+                      />
+                    ) : null}
                     <FormInput
                       label={`Item ${idx + 1} Description`}
                       value={item.description}
@@ -212,6 +229,23 @@ export const ContentEditor: React.FC<ContentEditorProps> = ({
                         });
                       }}
                     />
+                    {typeof item.image === 'string' ? (
+                      <FormInput
+                        label={`Item ${idx + 1} Image URL`}
+                        value={item.image}
+                        onChange={(e) => {
+                          const updatedItems = [...(sec.items || [])];
+                          updatedItems[idx] = { ...item, image: e.target.value };
+                          onChange({
+                            ...page,
+                            sections: {
+                              ...page.sections,
+                              [key]: { ...sec, items: updatedItems },
+                            },
+                          });
+                        }}
+                      />
+                    ) : null}
                   </div>
                 ))}
               </div>

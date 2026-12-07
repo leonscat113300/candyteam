@@ -277,10 +277,32 @@
     }
   }
 
+  function initAboutTabs() {
+    const tabButtons = document.querySelectorAll('[data-cg-about-tab]');
+    const tabPanels = document.querySelectorAll('[data-cg-about-panel]');
+    if (!tabButtons.length || !tabPanels.length) return;
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-cg-about-tab');
+        tabButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', String(isActive));
+        });
+        tabPanels.forEach((panel) => {
+          const match = panel.getAttribute('data-cg-about-panel') === target;
+          panel.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     void initAdminAuthGate();
     initMobileMenu();
     initGamesCatalogFilter();
+    initAboutTabs();
     initContactForm();
     initAdminForms();
   });
