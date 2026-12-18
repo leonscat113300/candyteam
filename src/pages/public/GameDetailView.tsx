@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -7,6 +7,7 @@ import {
   Image as ImageIcon,
   Smartphone,
   Store,
+  X,
 } from 'lucide-react';
 import { GameIcon } from '../../components/shared/GameIcon';
 import { GooglePlayIcon } from '../../components/shared/GooglePlayIcon';
@@ -95,9 +96,19 @@ function renderRichCopy(content: string): React.ReactNode {
 
 export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
   const { store } = useContent();
+  const [selectedScreenshot, setSelectedScreenshot] = useState<string | null>(
+    null
+  );
   if (!store) return null;
 
-  const game = store.games.find((g) => g.slug === slug);
+  const game = store.games.find(
+    (g) =>
+      g.slug === slug ||
+      (slug === 'brain-hero' && g.slug === 'brain-challenge') ||
+      (slug === 'brain-challenge' && g.slug === 'brain-hero') ||
+      (slug === 'stickman-painter' && g.slug === 'color-world') ||
+      (slug === 'color-world' && g.slug === 'stickman-painter')
+  );
 
   if (!game) {
     return (
@@ -120,10 +131,13 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
   const category = game.categoryId
     ? store.categories.find((c) => c.id === game.categoryId)
     : undefined;
-  const pageContent =
-    slug === 'brain-challenge' || slug === 'color-world'
-      ? store.pages[slug as PageSlug]
-      : undefined;
+  const pageSlug: PageSlug | undefined =
+    game.slug === 'brain-hero' || game.slug === 'brain-challenge'
+      ? 'brain-hero'
+      : game.slug === 'stickman-painter' || game.slug === 'color-world'
+        ? 'stickman-painter'
+        : undefined;
+  const pageContent = pageSlug ? store.pages[pageSlug] : undefined;
 
   const overviewHeading =
     pageContent?.sections.overview?.heading || 'About the Game';
@@ -131,6 +145,12 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
     pageContent?.sections.highlights?.heading || 'Key Features';
   const galleryHeading =
     pageContent?.sections.gallery?.heading || 'Media & Screenshots';
+
+  const plainShortDescription = game.shortDescription
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\*\*/g, '')
+    .replace(/\n+/g, ' ')
+    .trim();
 
   const gameJsonLd = {
     '@context': 'https://schema.org',
@@ -140,7 +160,7 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
         name: game.name,
         applicationCategory: 'GameApplication',
         operatingSystem: game.platform.join(', ') || 'Android',
-        description: game.seo?.description || game.shortDescription,
+        description: game.seo?.description || plainShortDescription,
         url: `https://candygame.bond/${game.slug}.html`,
         author: {
           '@type': 'Organization',
@@ -189,7 +209,7 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
       <SEOHead
         seo={game.seo}
         fallbackTitle={`${game.name} — ${store.studio.studioName}`}
-        fallbackDescription={game.shortDescription}
+        fallbackDescription={plainShortDescription}
         jsonLd={gameJsonLd}
       />
 
@@ -223,9 +243,9 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
                   {pageContent?.hero.heading || game.name}
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#cbc3d6] max-w-2xl leading-relaxed">
-                  {game.shortDescription}
-                </p>
+                <div className="max-w-2xl space-y-2.5">
+                  {renderRichCopy(game.shortDescription)}
+                </div>
 
                 <div className="flex flex-wrap items-center gap-4 text-xs text-[#cbc3d6] pt-1">
                   <span className="inline-flex items-center gap-1.5">
@@ -342,19 +362,24 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
           </div>
 
           {game.screenshots.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
               {game.screenshots.map((src, idx) => (
-                <div
+                <button
                   key={idx}
-                  className="rounded-2xl overflow-hidden bg-[#151123] border border-[#BDA7FF]/15 aspect-video"
+                  type="button"
+                  onClick={() => setSelectedScreenshot(src)}
+                  aria-label={`View ${game.name} screenshot ${idx + 1}`}
+                  className="group rounded-2xl overflow-hidden bg-[#151123] border border-[#BDA7FF]/20 hover:border-[#BDA7FF]/60 aspect-[9/16] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BDA7FF]"
                 >
                   <img
                     src={src}
                     alt={`${game.name} screenshot ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                   />
-                </div>
+                </button>
               ))}
             </div>
           ) : (
@@ -371,6 +396,36 @@ export const GameDetailView: React.FC<GameDetailViewProps> = ({ slug }) => {
           )}
         </div>
       </section>
+
+      {selectedScreenshot ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${game.name} screenshot preview`}
+          onClick={() => setSelectedScreenshot(null)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-sm w-full max-h-[90vh] flex flex-col items-center"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedScreenshot(null)}
+              aria-label="Close preview"
+              className="absolute -top-3 -right-3 z-10 w-10 h-10 rounded-full bg-[#272143] border border-[#BDA7FF]/40 text-white hover:bg-[#7652d6] flex items-center justify-center shadow-lg cursor-pointer"
+            >
+              <X size={18} />
+            </button>
+            <img
+              src={selectedScreenshot}
+              alt={`${game.name} full screenshot`}
+              referrerPolicy="no-referrer"
+              className="max-h-[85vh] w-auto rounded-2xl border border-[#BDA7FF]/30 shadow-2xl object-contain"
+            />
+          </div>
+        </div>
+      ) : null}
     </>
   );
 };

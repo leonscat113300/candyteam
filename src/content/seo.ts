@@ -5,9 +5,9 @@ export const INITIAL_SEO_CONFIG: SiteSEOConfig = {
   siteName: 'CandyGame',
   titleTemplate: '%s | CandyGame',
   defaultSeo: {
-    title: 'CandyGame — Mobile Game Studio | Brain Challenge & Color World',
+    title: 'CandyGame — Mobile Game Studio | Brain Hero & Stickman Painter',
     description:
-      'CandyGame is an independent mobile game studio crafting Brain Challenge and Color World—playful puzzle and kids coloring games for Android on Google Play.',
+      'CandyGame is an independent mobile game studio crafting Brain Hero and Stickman Painter—playful brain puzzle and kids coloring games for Android on Google Play.',
     canonicalUrl: '/',
     ogImage: STUDIO_ASSETS.homeHeroStudio.url,
     keywords: [
@@ -16,67 +16,68 @@ export const INITIAL_SEO_CONFIG: SiteSEOConfig = {
       'Mobile Game Development Studio',
       'Android Games',
       'Google Play Games',
-      'Brain Challenge',
-      'Color World',
+      'Brain Hero',
+      'Stickman Painter',
       'Offline Puzzle Game',
       'Kids Coloring Game',
     ],
   },
   pages: {
     home: {
-      title: 'CandyGame — Mobile Game Studio | Brain Challenge & Color World',
+      title: 'CandyGame — Mobile Game Studio | Brain Hero & Stickman Painter',
       description:
-        'Discover Brain Challenge and Color World by CandyGame—creative puzzle brain teasers and relaxing kids coloring games built for Android on Google Play.',
+        'Discover Brain Hero and Stickman Painter by CandyGame—tricky brain puzzle challenges and magical kids coloring games built for Android on Google Play.',
       canonicalUrl: '/',
       ogImage: STUDIO_ASSETS.homeHeroStudio.url,
       keywords: [
         'CandyGame',
         'Mobile Game Studio',
         'Android Puzzle Games',
-        'Brain Challenge',
-        'Color World',
+        'Brain Hero',
+        'Stickman Painter',
         'Google Play',
       ],
     },
     games: {
       title: 'Android Games Catalog — Puzzle & Casual Titles | CandyGame',
       description:
-        'Explore official CandyGame Android titles on Google Play, including Brain Challenge offline puzzle teasers and Color World creative coloring fun for kids.',
+        'Explore official CandyGame Android titles on Google Play, including Brain Hero offline puzzle challenges and Stickman Painter creative coloring fun for kids.',
       canonicalUrl: '/games.html',
       ogImage: STUDIO_ASSETS.homeHeroStudio.url,
       keywords: [
         'CandyGame Games',
         'Android Game Catalog',
-        'Brain Challenge Android',
-        'Color World Android',
+        'Brain Hero Android',
+        'Stickman Painter Android',
         'Google Play Casual Games',
       ],
     },
-    'brain-challenge': {
-      title: 'Brain Challenge — Offline Logic & Puzzle Game | CandyGame',
+    'brain-hero': {
+      title: 'Brain Hero — Fun Brain Puzzle Game & Tricky Challenges | CandyGame',
       description:
-        'Challenge your mind with Brain Challenge by CandyGame. Solve creative puzzles, tricky riddles, and clever brain teasers on Android—playable offline anytime.',
-      canonicalUrl: '/brain-challenge.html',
-      ogImage: STUDIO_ASSETS.brainChallengeIcon.url,
+        'Challenge your mind with Brain Hero by CandyGame! Solve hundreds of tricky puzzles, brain teasers, and creative riddles on Android—even offline.',
+      canonicalUrl: '/brain-hero.html',
+      ogImage: STUDIO_ASSETS.brainHeroIcon.url,
       keywords: [
-        'Brain Challenge',
+        'Brain Hero',
+        'Brain Puzzle Game',
         'Brain Teaser Game',
         'Offline Puzzle Game Android',
-        'Logic Riddles',
+        'Tricky Riddles',
         'CandyGame',
       ],
     },
-    'color-world': {
-      title: 'Color World — Creative Kids Coloring Game | CandyGame',
+    'stickman-painter': {
+      title: 'Stickman Painter — Kids Coloring & Creative Drawing Game | CandyGame',
       description:
-        'Explore Color World by CandyGame! Paint adorable characters, fill charming drawings with bright colors, and enjoy relaxing kids coloring fun on Android.',
-      canonicalUrl: '/color-world.html',
-      ogImage: STUDIO_ASSETS.colorWorldIcon.url,
+        'Explore Stickman Painter by CandyGame! Paint cute animals, fairy-tale castles, and vibrant coloring pages across 20 creative categories for kids on Android.',
+      canonicalUrl: '/stickman-painter.html',
+      ogImage: STUDIO_ASSETS.stickmanPainterIcon.url,
       keywords: [
-        'Color World',
+        'Stickman Painter',
         'Kids Coloring Game Android',
-        'Creative Painting App',
-        'Casual Coloring Game',
+        'Creative Drawing App',
+        'Toddler Coloring Game',
         'CandyGame',
       ],
     },
@@ -96,7 +97,7 @@ export const INITIAL_SEO_CONFIG: SiteSEOConfig = {
     contact: {
       title: 'Contact CandyGame — Player Support & Studio Inquiries',
       description:
-        'Reach CandyGame at support@candygame.bond for player support on Brain Challenge or Color World, press inquiries, and publishing collaborations.',
+        'Reach CandyGame at support@candygame.bond for player support on Brain Hero or Stickman Painter, press inquiries, and publishing collaborations.',
       canonicalUrl: '/contact.html',
       ogImage: STUDIO_ASSETS.homeHeroStudio.url,
       keywords: [

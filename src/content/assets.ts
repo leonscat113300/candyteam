@@ -4,8 +4,30 @@ export interface AssetEntry {
   expectedFilename: string;
   url: string;
   kind: 'logo' | 'game-icon' | 'screenshot' | 'og-image' | 'illustration';
-  fallbackKey: 'candygame-logo' | 'brain-challenge' | 'color-world' | 'generic-game';
+  fallbackKey: 'candygame-logo' | 'brain-hero' | 'brain-challenge' | 'stickman-painter' | 'color-world' | 'generic-game';
 }
+
+export const BRAIN_HERO_SCREENSHOTS: string[] = [
+  './assets/aistudio/Screenshot_________-_______2d37cf6b.jpg',
+  './assets/aistudio/Screenshot_________-_______2e3abdf2.jpg',
+  './assets/aistudio/Screenshot_________-_______3503b188.jpg',
+  './assets/aistudio/Screenshot_________-_______7920610d.jpg',
+  './assets/aistudio/Screenshot_________-_______a2c67023.jpg',
+  './assets/aistudio/Screenshot_________-_______472aa62f.jpg',
+  './assets/aistudio/Screenshot_________-_______2588ad1f.jpg',
+  './assets/aistudio/Screenshot_________-_______fd1c3923.jpg',
+];
+
+export const STICKMAN_PAINTER_SCREENSHOTS: string[] = [
+  './assets/aistudio/Kawaii_Castle_Coloring_App_compressed_7035d989.webp',
+  './assets/aistudio/Kawaii_Pencil_Coloring_App_compressed_e8f8b3bf.webp',
+  './assets/aistudio/Kawaii_Soap_Dispenser_Coloring_App_compressed_6019aeb3.webp',
+  './assets/aistudio/Kawaii_Space_Coloring_App_Scene_compressed_19f85069.webp',
+  './assets/aistudio/Cheerful_Flower_Coloring_App_Scene_compressed_e88d2161.webp',
+  './assets/aistudio/Colorful_Castle_Coloring_App_compressed_520ebb1e.webp',
+  './assets/aistudio/Colorful_Kawaii_Cow_Drawing_App_compressed_2630f8f9.webp',
+  './assets/aistudio/Kawaii_Bunny_Coloring_App_Screenshot_compressed_9b92fd47.webp',
+];
 
 /**
  * Central asset registry for CandyGame.
@@ -19,21 +41,21 @@ export const STUDIO_ASSETS: Record<string, AssetEntry> = {
     kind: 'logo',
     fallbackKey: 'candygame-logo',
   },
-  brainChallengeIcon: {
-    id: 'brain-challenge-icon',
-    label: 'Brain Challenge Game Icon',
+  brainHeroIcon: {
+    id: 'brain-hero-icon',
+    label: 'Brain Hero Game Icon',
     expectedFilename: 'Kawaii_Brain_Puzzle_Icon-Photoroom_d3e2b289.png',
     url: './assets/aistudio/Kawaii_Brain_Puzzle_Icon-Photoroom_d3e2b289.png',
     kind: 'game-icon',
-    fallbackKey: 'brain-challenge',
+    fallbackKey: 'brain-hero',
   },
-  colorWorldIcon: {
-    id: 'color-world-icon',
-    label: 'Color World Game Icon',
+  stickmanPainterIcon: {
+    id: 'stickman-painter-icon',
+    label: 'Stickman Painter Game Icon',
     expectedFilename: 'gyf-Photoroom_3378e090.png',
     url: './assets/aistudio/gyf-Photoroom_3378e090.png',
     kind: 'game-icon',
-    fallbackKey: 'color-world',
+    fallbackKey: 'stickman-painter',
   },
   pillarErgonomics: {
     id: 'pillar-ergonomics',

@@ -13,6 +13,18 @@ export interface GameCardProps {
 
 export const GameCard: React.FC<GameCardProps> = ({ game, category }) => {
   const detailPath = `/games/${game.slug}`;
+  const blocks = game.shortDescription.split(/\n\n+/).filter((b) => b.trim());
+
+  const renderInlineBold = (text: string) =>
+    text.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+      part.startsWith('**') && part.endsWith('**') ? (
+        <strong key={idx} className="font-semibold text-white">
+          {part.slice(2, -2)}
+        </strong>
+      ) : (
+        <React.Fragment key={idx}>{part}</React.Fragment>
+      )
+    );
 
   return (
     <article className="group candy-glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-[#BDA7FF]/40">
@@ -41,9 +53,19 @@ export const GameCard: React.FC<GameCardProps> = ({ game, category }) => {
           <h3 className="font-display text-2xl font-semibold text-white tracking-tight">
             {game.name}
           </h3>
-          <p className="text-sm sm:text-[15px] text-[#cbc3d6] leading-relaxed">
-            {game.shortDescription}
-          </p>
+          <div className="space-y-2 text-sm sm:text-[15px] text-[#cbc3d6] leading-relaxed">
+            {blocks.map((block, idx) => {
+              const trimmed = block.trim();
+              if (/^#{1,3}\s+/.test(trimmed)) {
+                return (
+                  <p key={idx} className="font-semibold text-[#cebdff]">
+                    {renderInlineBold(trimmed.replace(/^#{1,3}\s+/, ''))}
+                  </p>
+                );
+              }
+              return <p key={idx}>{renderInlineBold(trimmed)}</p>;
+            })}
+          </div>
         </div>
       </div>
 

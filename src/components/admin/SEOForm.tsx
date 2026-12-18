@@ -38,7 +38,7 @@ export const SEOForm: React.FC<SEOFormProps> = ({
         label="Canonical URL / Path"
         value={value.canonicalUrl || ''}
         onChange={(e) => onChange({ ...value, canonicalUrl: e.target.value })}
-        placeholder="/games/brain-challenge"
+        placeholder="/games/brain-hero"
       />
 
       <ImageUploader

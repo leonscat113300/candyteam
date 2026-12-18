@@ -30,15 +30,15 @@ export const INITIAL_NAVIGATION: NavigationConfig = {
         links: [
           {
             id: 'f-brain',
-            label: 'Brain Challenge',
-            path: '/games/brain-challenge',
+            label: 'Brain Hero',
+            path: '/games/brain-hero',
             order: 1,
             visible: true,
           },
           {
             id: 'f-color',
-            label: 'Color World',
-            path: '/games/color-world',
+            label: 'Stickman Painter',
+            path: '/games/stickman-painter',
             order: 2,
             visible: true,
           },

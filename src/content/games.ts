@@ -1,141 +1,178 @@
 import { Game } from '../types/content';
-import { STUDIO_ASSETS } from './assets';
+import {
+  BRAIN_HERO_SCREENSHOTS,
+  STICKMAN_PAINTER_SCREENSHOTS,
+  STUDIO_ASSETS,
+} from './assets';
 
 export const INITIAL_GAMES: Game[] = [
   {
-    id: 'game-brain-challenge',
-    name: 'Brain Challenge',
-    slug: 'brain-challenge',
+    id: 'game-brain-hero',
+    name: 'Brain Hero',
+    slug: 'brain-hero',
     shortDescription:
-      'Challenge your mind with creative puzzles, tricky brain teasers, and unexpected challenges! Test your logic, boost your creativity, think outside the box, and discover surprising solutions in a fun and addictive casual puzzle game. Play anytime, anywhere, even offline!',
-    fullDescription: `## Think Outside the Box. Challenge Your Mind!
+      '🧠 Think outside the box and challenge your mind with tricky puzzles and brain-teasing challenges! Solve hundreds of fun and creative levels, sharpen your problem-solving skills, and discover surprising solutions along the way! 🎯',
+    fullDescription: `# 🧠 Brain Hero – Fun Brain Puzzle Game & Tricky Challenges!
 
-Welcome to **Brain Challenge**, a fun and addictive casual puzzle game designed to test your creativity, challenge your thinking, and entertain you with clever puzzles and unexpected solutions!
+Ready to challenge your brain and prove your puzzle-solving skills?
 
-Get ready for a unique brain-teasing adventure where ordinary logic doesn't always work. Think differently, explore creative solutions, solve tricky riddles, and discover surprises hidden in every challenge.
+Welcome to **Brain Hero**, an exciting and addictive brain puzzle game filled with tricky riddles, creative challenges, funny characters, and unexpected solutions!
 
-### 🧩 Discover a World of Puzzles
+Put your thinking skills to the test as you explore hundreds of entertaining puzzle levels. Each challenge is designed to make you think outside the box, use your imagination, and discover clever ways to solve seemingly impossible problems.
 
-Brain Challenge brings together entertaining puzzles, tricky questions, and creative brain teasers that put your problem-solving skills to the test. Every challenge offers a new opportunity to think differently and have fun.
+Look closely, experiment with different ideas, and remember: the most obvious answer isn't always the right one!
 
-### 🎮 Why Play Brain Challenge?
+## 🐰 Think Outside the Box and Solve Every Puzzle!
 
-- **Creative Puzzles:** Enjoy a variety of clever and entertaining brain teasers.
-- **Think Differently:** Challenge common sense and discover unexpected solutions.
-- **Fun Gameplay:** Experience simple, casual, and engaging puzzle mechanics.
-- **Brain Challenges:** Test your logic, creativity, and problem-solving skills.
-- **Play Offline:** Enjoy the game anytime, anywhere, without an internet connection.
-- **Free to Play:** Jump into the fun and start solving puzzles!
+Every level brings a brand-new mystery and a unique challenge. Help adorable characters, move objects, find hidden clues, overcome obstacles, and discover surprising solutions.
 
-### 🧠 More Than Just a Puzzle Game
+Can you figure out how to help the little rabbit get its carrot? Some puzzles may look easy at first, but you'll need creativity and clever thinking to find the right answer!
 
-Whether you're a fan of brain teasers, logic games, casual puzzles, or fun challenges, Brain Challenge offers an enjoyable gaming experience for players who love to think, experiment, and explore.
+## ⭐ Brain Hero Game Features
 
-Take a break, exercise your mind, and see how many puzzles you can solve!
+- 🧩 Creative and challenging brain teasers.
+- 🧠 Tricky logic puzzles with unexpected solutions.
+- 🎯 Hundreds of fun and entertaining levels.
+- 🐰 Funny characters and adorable cartoon graphics.
+- 🎨 Colorful visuals and engaging animations.
+- 👆 Simple controls and easy-to-learn gameplay.
+- 💡 Test your logic, creativity, and problem-solving skills.
+- 📱 Enjoy the game anytime, even offline.
+- 🎮 Fun and accessible gameplay for all ages.
+- 🆓 Free-to-play puzzle game.
 
-### Are You Smart Enough to Beat the Challenge?
+## 🎮 Why Play Brain Hero?
 
-The puzzles are waiting. The answers may surprise you. Are you ready to put your brain to the test?
+Looking for a fun brain game that challenges your imagination?
 
-**Download Brain Challenge and start your puzzle adventure today!**
+Brain Hero combines clever puzzles, funny situations, and mind-bending challenges to create an entertaining gaming experience. Every level encourages you to think differently, explore new possibilities, and find creative solutions.
 
----
+Whether you love brain teasers, tricky riddles, logic games, or casual puzzle adventures, Brain Hero is a great way to enjoy your free time while keeping your mind active.
 
-### Brain Challenge – Think Smart. Solve Puzzles. Have Fun!`,
+## 🚀 Download Brain Hero and Challenge Your Mind!
+
+Are you clever enough to solve every puzzle?
+
+Download **Brain Hero** today, explore hundreds of exciting challenges, help funny characters, and prove that you can think outside the box!
+
+**Think smart, solve puzzles, and become a Brain Hero!** 🏆`,
     categoryId: '',
     platform: ['Android'],
     storeName: 'Google Play',
-    icon: STUDIO_ASSETS.brainChallengeIcon.url,
+    icon: STUDIO_ASSETS.brainHeroIcon.url,
     featuredImage: '',
-    screenshots: [],
+    screenshots: BRAIN_HERO_SCREENSHOTS,
     googlePlayUrl: '',
     packageId: '',
     version: '',
     releaseDate: '',
     featuresIntro:
-      'Discover what makes Brain Challenge a fun and exciting puzzle experience!',
+      'Discover what makes Brain Hero a fun and exciting brain puzzle game!',
     features: [
-      '🧩 Creative Brain Teasers — Challenge yourself with a variety of creative puzzles, tricky riddles, and unexpected brain teasers.',
-      '🧠 Brain Training Challenges — Put your logical thinking, creativity, and problem-solving abilities to the test with every puzzle.',
-      '💡 Think Outside the Box — Forget conventional answers! Discover surprising solutions by approaching challenges from a whole new perspective.',
-      '😂 Fun & Unexpected Moments — Enjoy funny puzzles, clever tricks, and surprising answers that make every challenge entertaining.',
-      '🎯 Exciting Puzzle Levels — Explore a collection of engaging levels, each offering new ideas and unique challenges to solve.',
-      '🎮 Casual & Easy-to-Play — Enjoy simple and intuitive gameplay that makes it easy for anyone to jump in and start playing.',
-      '✈️ Offline Gameplay — Play your favorite puzzles anytime, anywhere, even without an internet connection.',
-      '🆓 Free to Play — Enjoy the Brain Challenge experience for free and discover how far your mind can take you!',
+      '🧩 Creative & Challenging Brain Teasers — Solve clever riddles and tricky puzzles with unexpected solutions.',
+      '🎯 Hundreds of Entertaining Levels — Explore fresh mysteries and unique challenges designed to make you think outside the box.',
+      '🐰 Funny Characters & Cartoon Visuals — Help adorable characters with colorful graphics and engaging animations.',
+      '👆 Simple Controls & Easy Gameplay — Intuitive touch interactions accessible and fun for players of all ages.',
+      '💡 Boost Logic & Creativity — Test your imagination, observation, and problem-solving skills.',
+      '📱 Play Anytime, Even Offline — Enjoy Brain Hero wherever you are without needing an internet connection.',
+      '🆓 Free-to-Play Puzzle Adventure — Jump right into Brain Hero and prove your clever thinking.',
     ],
     featuresOutro:
-      'Ready to Challenge Your Mind? Think creatively, solve tricky puzzles, and prove your skills with Brain Challenge! Brain Challenge – Every Puzzle Is a New Adventure!',
+      'Think smart, solve puzzles, and become a Brain Hero! 🏆',
     status: 'published',
     featured: true,
     displayOrder: 1,
     seo: {
-      title: 'Brain Challenge — Offline Logic & Puzzle Game | CandyGame',
+      title: 'Brain Hero — Fun Brain Puzzle Game & Tricky Challenges | CandyGame',
       description:
-        'Challenge your mind with Brain Challenge by CandyGame. Solve creative puzzles, tricky riddles, and clever brain teasers on Android—playable offline anytime.',
-      canonicalUrl: '/brain-challenge.html',
-      ogImage: STUDIO_ASSETS.brainChallengeIcon.url,
+        'Challenge your mind with Brain Hero by CandyGame! Solve hundreds of tricky puzzles, brain teasers, and creative riddles on Android—even offline.',
+      canonicalUrl: '/brain-hero.html',
+      ogImage: STUDIO_ASSETS.brainHeroIcon.url,
       keywords: [
-        'Brain Challenge',
+        'Brain Hero',
+        'Brain Puzzle Game',
         'Brain Teaser Game',
         'Offline Puzzle Game Android',
-        'Logic Riddles',
+        'Tricky Riddles',
         'CandyGame',
       ],
     },
   },
   {
-    id: 'game-color-world',
-    name: 'Color World',
-    slug: 'color-world',
-    shortDescription:
-      'Explore a colorful world of creativity! Color adorable pictures, paint cute characters, choose your favorite colors, and enjoy a fun and relaxing coloring adventure designed for kids. Let your imagination shine with Color World!',
-    fullDescription: `# Color World – A Colorful World of Creativity!
+    id: 'game-stickman-painter',
+    name: 'Stickman Painter',
+    slug: 'stickman-painter',
+    shortDescription: `## 🎨 Discover a Colorful World of Creativity!
 
-Welcome to **Color World**, a fun and creative coloring game designed for kids! Explore a wonderful world of colorful pictures, adorable characters, and exciting coloring activities.
+Welcome to a fun and magical coloring game for kids! Let your little artists explore a colorful world filled with adorable pictures, cute animals, fairy-tale castles, beautiful houses, friendly characters, and exciting fantasy scenes.
 
-Let your imagination run wild as you choose your favorite colors, fill beautiful drawings, and bring every picture to life. From cute animals to fun characters and delightful illustrations, every page is a new opportunity to create something special.
+Choose your favorite colors, grab your virtual coloring tools, and bring every picture to life! Unleash your imagination, create colorful masterpieces, and enjoy hours of creative coloring fun.
 
-Enjoy a relaxing, easy-to-play coloring experience where creativity has no limits. Pick your colors, start painting, and make your own colorful world!
+**Let your creativity shine, one color at a time!** 🌈`,
+    fullDescription: `## 🌈 Why Kids Will Love This Coloring Game
 
-**Color World – Color, Create, and Have Fun!**`,
+This fun and creative coloring game offers more than just entertainment! It gives little artists an enjoyable way to explore colors, express themselves, and develop important skills.
+
+- Develop hand-eye coordination and color recognition.
+- Improve focus, attention, and concentration.
+- Support memory and cognitive development.
+- Encourage creativity, imagination, and artistic expression.
+- Enjoy relaxing, fun, and engaging coloring activities.
+
+## ✨ Fun Features of This Kids Coloring Game
+
+- 🎨 **20 Exciting Coloring Categories:** Explore a wide variety of themes, including famous places, circus, cute objects, home, beach, city, nature, and adorable characters.
+- 🖌️ **Creative Drawing Tools:** Enjoy brushes, markers, pencils, stickers, paint buckets, and erasers.
+- 🌈 **Beautiful Color Collection:** Choose from a wide range of bright and vibrant colors.
+- 🖼️ **Save Your Artwork:** Save completed drawings directly to your device's gallery.
+- 🎵 **Fun Animations and Sounds:** Enjoy delightful animations and entertaining sound effects.
+- 🧸 **Kid-Friendly Design:** Explore a simple, colorful, and easy-to-use interface.
+- 👶 **Toddler-Friendly Controls:** Easy gameplay designed to be accessible even for little ones.
+
+## 🎉 Let Your Little Artist's Creativity Shine!
+
+Whether your child loves coloring magical castles, adorable animals, beautiful houses, or imaginative characters, there's always something exciting to create!
+
+Choose your favorite colors, explore different coloring pages, and turn every picture into a unique masterpiece.
+
+**Download now and let the colorful adventure begin!** 🎨💖`,
     categoryId: '',
     platform: ['Android'],
     storeName: 'Google Play',
-    icon: STUDIO_ASSETS.colorWorldIcon.url,
+    icon: STUDIO_ASSETS.stickmanPainterIcon.url,
     featuredImage: '',
-    screenshots: [],
+    screenshots: STICKMAN_PAINTER_SCREENSHOTS,
     googlePlayUrl: '',
     packageId: '',
     version: '',
     releaseDate: '',
     featuresIntro:
-      'Discover a world full of colors, creativity, and fun with Color World!',
+      'Discover what makes Stickman Painter a fun and creative coloring game for kids!',
     features: [
-      '🎨 Fun Coloring Activities — Enjoy a variety of coloring pages and bring beautiful illustrations to life with your favorite colors.',
-      '🐻 Cute & Adorable Drawings — Explore charming animals, lovable characters, and delightful pictures specially designed for kids.',
-      '🌈 Colorful Creativity — Choose from different colors and let your imagination create unique and beautiful artwork.',
-      '🖌️ Easy & Simple Gameplay — Enjoy an intuitive and child-friendly experience that makes coloring fun and easy for everyone.',
-      '✨ Express Your Imagination — Experiment with colors, create your own combinations, and turn every drawing into a masterpiece.',
-      '😊 Fun & Relaxing Experience — Enjoy a peaceful and entertaining coloring activity whenever you want.',
-      '📱 Kid-Friendly Design — A cheerful and colorful environment designed to make every coloring session enjoyable.',
-      '🆓 Free to Play — Start your coloring adventure and enjoy a world of creativity and fun!',
+      '🎨 20 Exciting Coloring Categories — Explore famous places, circus, cute objects, home, beach, city, nature, and adorable characters.',
+      '🖌️ Creative Drawing Tools — Enjoy brushes, markers, pencils, stickers, paint buckets, and erasers.',
+      '🌈 Beautiful Color Collection — Choose from a wide range of bright and vibrant colors.',
+      "🖼️ Save Your Artwork — Save completed drawings directly to your device's gallery.",
+      '🎵 Fun Animations and Sounds — Enjoy delightful animations and entertaining sound effects.',
+      '🧸 Kid-Friendly Design — Explore a simple, colorful, and easy-to-use interface.',
+      '👶 Toddler-Friendly Controls — Easy gameplay designed to be accessible even for little ones.',
     ],
-    featuresOutro: 'Color, Create, and Let Your Imagination Shine!',
+    featuresOutro:
+      'Download now and let the colorful adventure begin! 🎨💖',
     status: 'published',
     featured: true,
     displayOrder: 2,
     seo: {
-      title: 'Color World — Creative Kids Coloring Game | CandyGame',
+      title: 'Stickman Painter — Kids Coloring & Creative Drawing Game | CandyGame',
       description:
-        'Explore Color World by CandyGame! Paint adorable characters, fill charming drawings with bright colors, and enjoy relaxing kids coloring fun on Android.',
-      canonicalUrl: '/color-world.html',
-      ogImage: STUDIO_ASSETS.colorWorldIcon.url,
+        'Explore Stickman Painter by CandyGame! Paint cute animals, fairy-tale castles, and vibrant coloring pages across 20 creative categories for kids on Android.',
+      canonicalUrl: '/stickman-painter.html',
+      ogImage: STUDIO_ASSETS.stickmanPainterIcon.url,
       keywords: [
-        'Color World',
+        'Stickman Painter',
         'Kids Coloring Game Android',
-        'Creative Painting App',
-        'Casual Coloring Game',
+        'Creative Drawing App',
+        'Toddler Coloring Game',
         'CandyGame',
       ],
     },

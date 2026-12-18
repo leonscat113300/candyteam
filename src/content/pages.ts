@@ -86,15 +86,15 @@ export const INITIAL_PAGES: Record<PageSlug, PageContent> = {
     },
     seo: INITIAL_SEO_CONFIG.pages.games,
   },
-  'brain-challenge': {
-    slug: 'brain-challenge',
-    title: 'Brain Challenge',
+  'brain-hero': {
+    slug: 'brain-hero',
+    title: 'Brain Hero',
     subtitle: 'Android · Google Play',
     hero: {
-      id: 'brain-challenge-hero',
-      heading: 'Brain Challenge',
+      id: 'brain-hero-hero',
+      heading: 'Brain Hero',
       subheading: 'Android · Google Play',
-      body: 'Challenge your mind with creative puzzles, tricky brain teasers, and unexpected challenges! Test your logic, boost your creativity, think outside the box, and discover surprising solutions in a fun and addictive casual puzzle game. Play anytime, anywhere, even offline!',
+      body: '🧠 Think outside the box and challenge your mind with tricky puzzles and brain-teasing challenges! Solve hundreds of fun and creative levels, sharpen your problem-solving skills, and discover surprising solutions along the way! 🎯',
       primaryCtaLabel: 'Get on Google Play',
       primaryCtaPath: '',
       secondaryCtaLabel: 'All Games',
@@ -102,32 +102,32 @@ export const INITIAL_PAGES: Record<PageSlug, PageContent> = {
     },
     sections: {
       overview: {
-        id: 'brain-challenge-overview',
+        id: 'brain-hero-overview',
         heading: 'About the Game',
-        body: 'Welcome to Brain Challenge, a fun and addictive casual puzzle game designed to test your creativity, challenge your thinking, and entertain you with clever puzzles and unexpected solutions!',
+        body: 'Welcome to Brain Hero, an exciting and addictive brain puzzle game filled with tricky riddles, creative challenges, funny characters, and unexpected solutions!',
       },
       highlights: {
-        id: 'brain-challenge-highlights',
+        id: 'brain-hero-highlights',
         heading: 'Key Features',
-        body: 'Discover what makes Brain Challenge a fun and exciting puzzle experience!',
+        body: 'Discover what makes Brain Hero a fun and exciting brain puzzle game!',
       },
       gallery: {
-        id: 'brain-challenge-gallery',
+        id: 'brain-hero-gallery',
         heading: 'Media & Screenshots',
-        body: 'Official gameplay screenshots managed through the studio repository.',
+        body: 'Official gameplay screenshots from Brain Hero.',
       },
     },
-    seo: INITIAL_SEO_CONFIG.pages['brain-challenge'],
+    seo: INITIAL_SEO_CONFIG.pages['brain-hero'],
   },
-  'color-world': {
-    slug: 'color-world',
-    title: 'Color World',
+  'stickman-painter': {
+    slug: 'stickman-painter',
+    title: 'Stickman Painter',
     subtitle: 'Android · Google Play',
     hero: {
-      id: 'color-world-hero',
-      heading: 'Color World',
+      id: 'stickman-painter-hero',
+      heading: 'Stickman Painter',
       subheading: 'Android · Google Play',
-      body: 'Explore a colorful world of creativity! Color adorable pictures, paint cute characters, choose your favorite colors, and enjoy a fun and relaxing coloring adventure designed for kids. Let your imagination shine with Color World!',
+      body: 'Welcome to a fun and magical coloring game for kids! Explore adorable pictures, cute animals, fairy-tale castles, and exciting fantasy scenes.',
       primaryCtaLabel: 'Get on Google Play',
       primaryCtaPath: '',
       secondaryCtaLabel: 'All Games',
@@ -135,22 +135,22 @@ export const INITIAL_PAGES: Record<PageSlug, PageContent> = {
     },
     sections: {
       overview: {
-        id: 'color-world-overview',
+        id: 'stickman-painter-overview',
         heading: 'About the Game',
-        body: 'Welcome to Color World, a fun and creative coloring game designed for kids! Explore a wonderful world of colorful pictures, adorable characters, and exciting coloring activities.',
+        body: 'This fun and creative coloring game offers little artists an enjoyable way to explore colors, express themselves, and develop important skills.',
       },
       highlights: {
-        id: 'color-world-highlights',
+        id: 'stickman-painter-highlights',
         heading: 'Key Features',
-        body: 'Discover a world full of colors, creativity, and fun with Color World!',
+        body: 'Discover what makes Stickman Painter a fun and creative coloring game for kids!',
       },
       gallery: {
-        id: 'color-world-gallery',
+        id: 'stickman-painter-gallery',
         heading: 'Media & Screenshots',
-        body: 'Official gameplay screenshots managed through the studio repository.',
+        body: 'Official gameplay screenshots from Stickman Painter.',
       },
     },
-    seo: INITIAL_SEO_CONFIG.pages['color-world'],
+    seo: INITIAL_SEO_CONFIG.pages['stickman-painter'],
   },
   about: {
     slug: 'about',
@@ -215,7 +215,7 @@ export const INITIAL_PAGES: Record<PageSlug, PageContent> = {
         id: 'about-team',
         heading: 'Meet the CandyGame Team',
         subheading: 'Our Team',
-        body: 'The creators behind Brain Challenge and Color World—combining game design direction, Android engineering, and expressive visual craft.',
+        body: 'The creators behind Brain Hero and Stickman Painter—combining game design direction, Android engineering, and expressive visual craft.',
         items: [
           {
             id: 'team-1',
@@ -254,7 +254,7 @@ export const INITIAL_PAGES: Record<PageSlug, PageContent> = {
       id: 'contact-hero',
       heading: 'Connect with CandyGame',
       subheading: 'Studio Inquiries & Player Support',
-      body: 'Have feedback about Brain Challenge or Color World, or want to reach the CandyGame team? Send us a message below or email us directly at support@candygame.bond.',
+      body: 'Have feedback about Brain Hero or Stickman Painter, or want to reach the CandyGame team? Send us a message below or email us directly at support@candygame.bond.',
     },
     sections: {
       formIntro: {

@@ -48,8 +48,16 @@ export const AppRouter: React.FC = () => {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/games" element={<Games />} />
-          <Route path="/games/brain-challenge" element={<BrainChallenge />} />
-          <Route path="/games/color-world" element={<ColorWorld />} />
+          <Route path="/games/brain-hero" element={<BrainChallenge />} />
+          <Route
+            path="/games/brain-challenge"
+            element={<Navigate to="/games/brain-hero" replace />}
+          />
+          <Route path="/games/stickman-painter" element={<ColorWorld />} />
+          <Route
+            path="/games/color-world"
+            element={<Navigate to="/games/stickman-painter" replace />}
+          />
           <Route path="/games/:slug" element={<DynamicGameRoute />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />

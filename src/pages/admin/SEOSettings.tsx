@@ -16,8 +16,8 @@ const SEO_TABS: Array<{ id: SEOTab; label: string }> = [
   { id: 'default', label: 'Global Defaults' },
   { id: 'home', label: 'Home' },
   { id: 'games', label: 'Games' },
-  { id: 'brain-challenge', label: 'Brain Challenge' },
-  { id: 'color-world', label: 'Color World' },
+  { id: 'brain-hero', label: 'Brain Hero' },
+  { id: 'stickman-painter', label: 'Stickman Painter' },
   { id: 'about', label: 'About Us' },
   { id: 'contact', label: 'Contact' },
 ];

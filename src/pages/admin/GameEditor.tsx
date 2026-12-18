@@ -160,14 +160,14 @@ export const GameEditor: React.FC = () => {
                 slug: isEditing ? prev.slug : slugify(nextName),
               }));
             }}
-            placeholder="e.g. Brain Challenge"
+            placeholder="e.g. Brain Hero"
             required
           />
           <FormInput
             label="Slug"
             value={form.slug}
             onChange={(e) => setForm({ ...form, slug: e.target.value })}
-            placeholder="brain-challenge"
+            placeholder="brain-hero"
             required
           />
         </div>
@@ -274,7 +274,7 @@ export const GameEditor: React.FC = () => {
             label="Android Package ID"
             value={form.packageId || ''}
             onChange={(e) => setForm({ ...form, packageId: e.target.value })}
-            placeholder="com.candygame.brainchallenge"
+            placeholder="com.candygame.brainhero"
           />
           <FormInput
             label="Version"
@@ -333,17 +333,17 @@ export const GameEditor: React.FC = () => {
           </div>
 
           {form.screenshots.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
               {form.screenshots.map((shot, idx) => (
                 <div
                   key={idx}
-                  className="relative rounded-2xl overflow-hidden bg-[#151123] border border-[#BDA7FF]/20 aspect-video"
+                  className="relative rounded-2xl overflow-hidden bg-[#151123] border border-[#BDA7FF]/20 aspect-[9/16]"
                 >
                   <img
                     src={shot}
                     alt={`Screenshot ${idx + 1}`}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                   <button
                     type="button"

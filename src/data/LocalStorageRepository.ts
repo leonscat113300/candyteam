@@ -94,18 +94,158 @@ export class LocalStorageRepository implements ContentRepository {
         return defaults;
       }
 
+      const isLegacyBrainGame = (g: Partial<Game>) =>
+        g.id === 'game-brain-challenge' ||
+        g.id === 'game-brain-hero' ||
+        g.slug === 'brain-challenge' ||
+        g.slug === 'brain-hero' ||
+        g.name === 'Brain Challenge';
+
+      const isLegacyColorGame = (g: Partial<Game>) =>
+        g.id === 'game-color-world' ||
+        g.id === 'game-stickman-painter' ||
+        g.slug === 'color-world' ||
+        g.slug === 'stickman-painter' ||
+        g.name === 'Color World';
+
+      const brainHeroDefault =
+        defaults.games.find((d) => d.id === 'game-brain-hero') ||
+        defaults.games[0];
+
+      const stickmanPainterDefault =
+        defaults.games.find((d) => d.id === 'game-stickman-painter') ||
+        defaults.games[1];
+
       const games = Array.isArray(parsed.games)
         ? parsed.games.map((g) => {
             const isLegacyIcon = !g.icon || g.icon.startsWith('/src/assets/images/');
             const fallbackGame = defaults.games.find(
-              (d) => d.id === g.id || d.slug === g.slug
+              (d) =>
+                d.id === g.id ||
+                d.slug === g.slug ||
+                (isLegacyBrainGame(g) && d.id === 'game-brain-hero') ||
+                (isLegacyColorGame(g) && d.id === 'game-stickman-painter')
             );
             const icon = isLegacyIcon
               ? fallbackGame?.icon || g.icon
               : normalizeAssetUrl(g.icon);
+
+            if (isLegacyBrainGame(g) && brainHeroDefault) {
+              const needsRename =
+                g.name === 'Brain Challenge' ||
+                g.slug === 'brain-challenge' ||
+                g.id === 'game-brain-challenge' ||
+                (!g.shortDescription?.includes('Brain Hero') &&
+                  g.shortDescription?.includes('creative puzzles, tricky brain teasers'));
+              const existingShots = Array.isArray(g.screenshots)
+                ? g.screenshots.map((s) => normalizeAssetUrl(s)).filter(Boolean)
+                : [];
+              return {
+                ...g,
+                id: 'game-brain-hero',
+                name: 'Brain Hero',
+                slug: 'brain-hero',
+                icon,
+                shortDescription:
+                  needsRename || !g.shortDescription
+                    ? brainHeroDefault.shortDescription
+                    : g.shortDescription,
+                fullDescription:
+                  needsRename ||
+                  !g.fullDescription ||
+                  g.fullDescription.includes('Brain Challenge')
+                    ? brainHeroDefault.fullDescription
+                    : g.fullDescription,
+                screenshots:
+                  existingShots.length > 0
+                    ? existingShots
+                    : brainHeroDefault.screenshots,
+                featuresIntro:
+                  !g.featuresIntro || g.featuresIntro.includes('Brain Challenge')
+                    ? brainHeroDefault.featuresIntro
+                    : g.featuresIntro,
+                features:
+                  !g.features?.length ||
+                  g.features.some((f) => f.includes('Brain Challenge'))
+                    ? brainHeroDefault.features
+                    : g.features,
+                featuresOutro:
+                  !g.featuresOutro || g.featuresOutro.includes('Brain Challenge')
+                    ? brainHeroDefault.featuresOutro
+                    : g.featuresOutro,
+                seo:
+                  !g.seo ||
+                  g.seo.title?.includes('Brain Challenge') ||
+                  g.seo.canonicalUrl === '/brain-challenge.html'
+                    ? brainHeroDefault.seo
+                    : g.seo,
+                featuredImage: g.featuredImage
+                  ? normalizeAssetUrl(g.featuredImage)
+                  : g.featuredImage,
+              };
+            }
+
+            if (isLegacyColorGame(g) && stickmanPainterDefault) {
+              const needsRename =
+                g.name === 'Color World' ||
+                g.slug === 'color-world' ||
+                g.id === 'game-color-world' ||
+                !g.shortDescription?.includes('Discover a Colorful World');
+              const existingShots = Array.isArray(g.screenshots)
+                ? g.screenshots.map((s) => normalizeAssetUrl(s)).filter(Boolean)
+                : [];
+              return {
+                ...g,
+                id: 'game-stickman-painter',
+                name: 'Stickman Painter',
+                slug: 'stickman-painter',
+                icon,
+                shortDescription:
+                  needsRename || !g.shortDescription
+                    ? stickmanPainterDefault.shortDescription
+                    : g.shortDescription,
+                fullDescription:
+                  needsRename ||
+                  !g.fullDescription ||
+                  g.fullDescription.includes('Color World') ||
+                  !g.fullDescription.includes('Why Kids Will Love This Coloring Game')
+                    ? stickmanPainterDefault.fullDescription
+                    : g.fullDescription,
+                screenshots:
+                  existingShots.length > 0
+                    ? existingShots
+                    : stickmanPainterDefault.screenshots,
+                featuresIntro:
+                  !g.featuresIntro || g.featuresIntro.includes('Color World')
+                    ? stickmanPainterDefault.featuresIntro
+                    : g.featuresIntro,
+                features:
+                  !g.features?.length ||
+                  g.features.some((f) => f.includes('Color World'))
+                    ? stickmanPainterDefault.features
+                    : g.features,
+                featuresOutro:
+                  !g.featuresOutro || g.featuresOutro.includes('Color World')
+                    ? stickmanPainterDefault.featuresOutro
+                    : g.featuresOutro,
+                seo:
+                  !g.seo ||
+                  g.seo.title?.includes('Color World') ||
+                  g.seo.canonicalUrl === '/color-world.html'
+                    ? stickmanPainterDefault.seo
+                    : g.seo,
+                featuredImage: g.featuredImage
+                  ? normalizeAssetUrl(g.featuredImage)
+                  : g.featuredImage,
+              };
+            }
+
             return {
               ...g,
               icon,
+              screenshots: Array.isArray(g.screenshots)
+                ? g.screenshots.map((s) => normalizeAssetUrl(s)).filter(Boolean)
+                : [],
               featuredImage: g.featuredImage
                 ? normalizeAssetUrl(g.featuredImage)
                 : g.featuredImage,
@@ -128,6 +268,13 @@ export class LocalStorageRepository implements ContentRepository {
             }
           : defaults.studio;
 
+      const migrateLegacyGameText = (val?: string) =>
+        typeof val === 'string'
+          ? val
+              .replace(/Brain Challenge/g, 'Brain Hero')
+              .replace(/\bColor World\b/g, 'Stickman Painter')
+          : val;
+
       const normalizeSections = (
         sections: Record<string, any> | undefined
       ): Record<string, any> => {
@@ -140,6 +287,8 @@ export class LocalStorageRepository implements ContentRepository {
           }
           next[key] = {
             ...sec,
+            heading: migrateLegacyGameText(sec.heading),
+            body: migrateLegacyGameText(sec.body),
             image: sec.image ? normalizeAssetUrl(sec.image) : sec.image,
             items: Array.isArray(sec.items)
               ? sec.items.map((item: any) => ({
@@ -152,27 +301,37 @@ export class LocalStorageRepository implements ContentRepository {
         return next;
       };
 
+      const parsedPagesAny = (parsed.pages || {}) as Record<string, PageContent>;
       const rawPages =
         parsed.pages && typeof parsed.pages === 'object'
           ? {
               ...defaults.pages,
-              ...parsed.pages,
+              ...parsedPagesAny,
+              'brain-hero': defaults.pages['brain-hero'],
+              'stickman-painter': defaults.pages['stickman-painter'],
               about: {
                 ...defaults.pages.about,
-                ...(parsed.pages.about || {}),
+                ...(parsedPagesAny.about || {}),
                 sections: {
                   ...defaults.pages.about.sections,
-                  ...(parsed.pages.about?.sections || {}),
+                  ...(parsedPagesAny.about?.sections || {}),
                   vision:
-                    parsed.pages.about?.sections?.vision ||
+                    parsedPagesAny.about?.sections?.vision ||
                     defaults.pages.about.sections.vision,
                   team:
-                    parsed.pages.about?.sections?.team ||
+                    parsedPagesAny.about?.sections?.team ||
                     defaults.pages.about.sections.team,
                 },
               },
             }
           : defaults.pages;
+
+      if ('brain-challenge' in (rawPages as Record<string, unknown>)) {
+        delete (rawPages as Record<string, unknown>)['brain-challenge'];
+      }
+      if ('color-world' in (rawPages as Record<string, unknown>)) {
+        delete (rawPages as Record<string, unknown>)['color-world'];
+      }
 
       const normalizedPages = Object.fromEntries(
         Object.entries(rawPages).map(([slug, page]) => {
@@ -184,8 +343,11 @@ export class LocalStorageRepository implements ContentRepository {
             slug,
             {
               ...page,
+              title: migrateLegacyGameText(page.title) || page.title,
               hero: {
                 ...page.hero,
+                heading: migrateLegacyGameText(page.hero?.heading) || '',
+                body: migrateLegacyGameText(page.hero?.body) || '',
                 ...(heroImage ? { image: heroImage } : {}),
               },
               sections: normalizeSections(page.sections),
@@ -221,7 +383,10 @@ export class LocalStorageRepository implements ContentRepository {
           ...normalizedPages.contact,
           hero: {
             ...normalizedPages.contact.hero,
-            body: migrateLegacyEmail(normalizedPages.contact.hero.body) || '',
+            body:
+              migrateLegacyGameText(
+                migrateLegacyEmail(normalizedPages.contact.hero.body)
+              ) || '',
           },
           sections: {
             ...normalizedPages.contact.sections,
@@ -238,7 +403,88 @@ export class LocalStorageRepository implements ContentRepository {
         };
       }
 
-      return {
+      const migratedNavigation: NavigationConfig =
+        parsed.navigation && typeof parsed.navigation === 'object'
+          ? {
+              ...defaults.navigation,
+              ...parsed.navigation,
+              footer: {
+                ...defaults.navigation.footer,
+                ...(parsed.navigation.footer || {}),
+                columns: Array.isArray(parsed.navigation.footer?.columns)
+                  ? parsed.navigation.footer.columns.map((col) => ({
+                      ...col,
+                      links: Array.isArray(col.links)
+                        ? col.links.map((lnk) => {
+                            if (
+                              lnk.id === 'f-brain' ||
+                              lnk.path === '/games/brain-challenge' ||
+                              lnk.label === 'Brain Challenge'
+                            ) {
+                              return {
+                                ...lnk,
+                                label: 'Brain Hero',
+                                path: '/games/brain-hero',
+                              };
+                            }
+                            if (
+                              lnk.id === 'f-color' ||
+                              lnk.path === '/games/color-world' ||
+                              lnk.label === 'Color World'
+                            ) {
+                              return {
+                                ...lnk,
+                                label: 'Stickman Painter',
+                                path: '/games/stickman-painter',
+                              };
+                            }
+                            return lnk;
+                          })
+                        : [],
+                    }))
+                  : defaults.navigation.footer.columns,
+              },
+            }
+          : defaults.navigation;
+
+      const parsedSeoPagesAny = (parsed.seo?.pages || {}) as Record<
+        string,
+        SiteSEOConfig['pages']['home'] | undefined
+      >;
+
+      const migrateSeoBlock = (
+        existing: SiteSEOConfig['pages']['home'] | undefined,
+        fallback: SiteSEOConfig['pages']['home']
+      ) => {
+        if (!existing) return fallback;
+        const usesOldName =
+          existing.title?.includes('Brain Challenge') ||
+          existing.description?.includes('Brain Challenge') ||
+          existing.canonicalUrl === '/brain-challenge.html' ||
+          existing.title?.includes('Color World') ||
+          existing.description?.includes('Color World') ||
+          existing.canonicalUrl === '/color-world.html';
+        return {
+          ...fallback,
+          ...(usesOldName
+            ? {
+                title: fallback.title,
+                description: fallback.description,
+                canonicalUrl: fallback.canonicalUrl,
+                keywords: fallback.keywords,
+              }
+            : existing),
+          ogImage: existing.ogImage || fallback.ogImage,
+          keywords:
+            usesOldName
+              ? fallback.keywords
+              : existing.keywords?.length
+                ? existing.keywords
+                : fallback.keywords,
+        };
+      };
+
+      const migratedStore: CandyGameDataStore = {
         games,
         categories: Array.isArray(parsed.categories)
           ? parsed.categories
@@ -246,41 +492,21 @@ export class LocalStorageRepository implements ContentRepository {
         pages: normalizedPages,
         studio,
         contact: normalizedContact,
-        navigation:
-          parsed.navigation && typeof parsed.navigation === 'object'
-            ? { ...defaults.navigation, ...parsed.navigation }
-            : defaults.navigation,
+        navigation: migratedNavigation,
         seo:
           parsed.seo && typeof parsed.seo === 'object'
             ? {
                 ...defaults.seo,
                 ...parsed.seo,
-                defaultSeo: {
-                  ...defaults.seo.defaultSeo,
-                  ...(parsed.seo.defaultSeo || {}),
-                  ogImage:
-                    parsed.seo.defaultSeo?.ogImage || defaults.seo.defaultSeo.ogImage,
-                  keywords:
-                    parsed.seo.defaultSeo?.keywords?.length
-                      ? parsed.seo.defaultSeo.keywords
-                      : defaults.seo.defaultSeo.keywords,
-                },
+                defaultSeo: migrateSeoBlock(
+                  parsed.seo.defaultSeo,
+                  defaults.seo.defaultSeo
+                ),
                 pages: Object.fromEntries(
-                  Object.entries(defaults.seo.pages).map(([slug, defSeo]) => {
-                    const existingSeo = parsed.seo?.pages?.[slug as PageSlug];
-                    return [
-                      slug,
-                      {
-                        ...defSeo,
-                        ...(existingSeo || {}),
-                        ogImage: existingSeo?.ogImage || defSeo.ogImage,
-                        keywords:
-                          existingSeo?.keywords?.length
-                            ? existingSeo.keywords
-                            : defSeo.keywords,
-                      },
-                    ];
-                  })
+                  Object.entries(defaults.seo.pages).map(([slug, defSeo]) => [
+                    slug,
+                    migrateSeoBlock(parsedSeoPagesAny[slug], defSeo),
+                  ])
                 ) as SiteSEOConfig['pages'],
               }
             : defaults.seo,
@@ -292,6 +518,8 @@ export class LocalStorageRepository implements ContentRepository {
           ? parsed.contactSubmissions
           : [],
       };
+
+      return migratedStore;
     } catch {
       this.writeStore(defaults);
       return defaults;

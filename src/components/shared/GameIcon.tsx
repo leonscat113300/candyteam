@@ -27,8 +27,8 @@ export const GameIcon: React.FC<GameIconProps> = ({
     xl: 56,
   };
 
-  const isBrain = game.slug === 'brain-challenge';
-  const isColor = game.slug === 'color-world';
+  const isBrain = game.slug === 'brain-hero' || game.slug === 'brain-challenge';
+  const isColor = game.slug === 'stickman-painter' || game.slug === 'color-world';
 
   const fallbackGradient = isBrain
     ? 'from-[#7652D6] via-[#5027af] to-[#38206F]'

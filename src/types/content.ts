@@ -95,8 +95,8 @@ export type PageSlug =
   | 'games'
   | 'about'
   | 'contact'
-  | 'brain-challenge'
-  | 'color-world';
+  | 'brain-hero'
+  | 'stickman-painter';
 
 export interface PageContent {
   slug: PageSlug;

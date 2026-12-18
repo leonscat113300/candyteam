@@ -104,7 +104,7 @@ export const AboutUs: React.FC = () => {
               </h2>
               <p className="text-sm sm:text-base text-[#cbc3d6] leading-relaxed">
                 {teamSection?.body ||
-                  'The creators behind Brain Challenge and Color World—combining game design direction, Android engineering, and expressive visual craft.'}
+                  'The creators behind Brain Hero and Stickman Painter—combining game design direction, Android engineering, and expressive visual craft.'}
               </p>
             </div>
 

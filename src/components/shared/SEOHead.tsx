@@ -36,8 +36,8 @@ function resolveAbsoluteUrl(value?: string, fallbackPath = '/'): string {
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
   seo,
-  fallbackTitle = 'CandyGame — Mobile Game Studio | Brain Challenge & Color World',
-  fallbackDescription = 'CandyGame is an independent mobile game studio crafting Brain Challenge and Color World—playful puzzle and kids coloring games for Android on Google Play.',
+  fallbackTitle = 'CandyGame — Mobile Game Studio | Brain Hero & Stickman Painter',
+  fallbackDescription = 'CandyGame is an independent mobile game studio crafting Brain Hero and Stickman Painter—playful brain puzzle and kids coloring games for Android on Google Play.',
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   jsonLd,
 }) => {
